@@ -30,7 +30,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[green]">
 
       {/* Hero Section */}
-      <section className="relative bg-green-700 text-white h-[500px] flex items-center justify-center">
+      <section className="relative bg-green-700 text-white h-[30vh] flex items-center justify-center">
         <div className="text-center px-4">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
             Discover Your Style
@@ -40,7 +40,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/products"
-            className="bg-white text-green-700 font-bold px-6 py-3 cursor-pointer rounded hover:bg-[green] transition"
+            className="bg-white text-green-700 font-bold px-6 py-3 rounded hover:bg-[green] transition cursor-pointer"
           >
             Shop Now
           </Link>

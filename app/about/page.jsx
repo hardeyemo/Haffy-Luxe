@@ -7,7 +7,7 @@ export default function About() {
         </h1>
 
         <p className="mb-4 text-gray-700 leading-relaxed">
-          MyStore is a modern jewelry brand focused on delivering high-quality
+          Haffy Luxe is a modern jewelry brand focused on delivering high-quality
           rings, bracelets, necklaces, and wristwatches to customers across
           Nigeria.
         </p>
@@ -20,7 +20,7 @@ export default function About() {
 
         <p className="text-gray-700 leading-relaxed">
           Whether you’re shopping for yourself or looking for the perfect gift,
-          MyStore is committed to quality, affordability, and excellent customer
+          Haffy Luxe is committed to quality, affordability, and excellent customer
           service.
         </p>
       </div>
