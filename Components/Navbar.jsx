@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const productCategories = [
   { name: "Ring", href: "/products?category=ring", image: "/images/r1.jpeg" },
@@ -17,10 +17,23 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
 
+  const dropdownRef = useRef(null);
+
   const totalQuantity = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setProductsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
-    <nav className="bg-white shadow-md sticky top-0 ">
+    <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
 
@@ -29,51 +42,45 @@ export default function Navbar() {
             <Image
               src="/images/Logo.png"
               alt="Haffy Luxe Logo"
-              width={80}
-              height={40}
+              width={60}
+              height={15}
               priority
-              className="object-contain"
+              className="object-contain md:w-16 md:h-16 w-12 h-12"
             />
           </Link>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8 font-semibold">
-            <Link
-              href="/"
-              className="hover:text-green-700 transition duration-300 relative group"
-            >
+
+            <Link href="/" className="hover:text-green-700 transition">
               Home
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-700 group-hover:w-full transition-all duration-300"></span>
             </Link>
 
-            {/* Product Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setProductsOpen(true)}
-              onMouseLeave={() => setProductsOpen(false)}
-            >
-              <button className="hover:text-green-700 transition duration-300 relative group font-medium">
+            {/* Product Dropdown (CLICK) */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setProductsOpen(!productsOpen)}
+                className="hover:text-green-700 transition cursor-pointer flex items-center gap-1"
+              >
                 Products
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-700 group-hover:w-full transition-all duration-300"></span>
               </button>
 
               {productsOpen && (
-                <div className="absolute top-10 left-0 w-72 bg-white shadow-xl rounded-lg py-4 z-50 grid grid-cols-2 gap-4 p-4">
+                <div className="absolute top-12 left-0 w-72 bg-white shadow-xl rounded-lg py-4 z-50 grid grid-cols-2 gap-4 p-4 border">
                   {productCategories.map((cat) => (
                     <Link
                       key={cat.name}
                       href={cat.href}
-                      className="flex flex-col items-center gap-2 hover:bg-gray-50 p-2 rounded-lg transition transform hover:scale-105"
+                      className="flex flex-col items-center gap-2 hover:bg-gray-100 p-2 rounded-lg transition transform hover:scale-105"
+                      onClick={() => setProductsOpen(false)} // close after click
                     >
-                      <div className="w-16 h-16 relative">
-                        <Image
-                          src={cat.image}
-                          alt={cat.name}
-                          width={64}
-                          height={64}
-                          className="object-cover rounded-full"
-                        />
-                      </div>
+                      <Image
+                        src={cat.image}
+                        alt={cat.name}
+                        width={64}
+                        height={64}
+                        className="object-cover rounded-full"
+                      />
                       <span className="font-medium text-sm">{cat.name}</span>
                     </Link>
                   ))}
@@ -81,20 +88,12 @@ export default function Navbar() {
               )}
             </div>
 
-            <Link
-              href="/about"
-              className="hover:text-green-700 transition duration-300 relative group"
-            >
+            <Link href="/about" className="hover:text-green-700 transition">
               About
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-700 group-hover:w-full transition-all duration-300"></span>
             </Link>
 
-            <Link
-              href="/contact"
-              className="hover:text-green-700 transition duration-300 relative group"
-            >
+            <Link href="/contact" className="hover:text-green-700 transition">
               Contact
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-green-700 group-hover:w-full transition-all duration-300"></span>
             </Link>
           </div>
 
@@ -124,29 +123,29 @@ export default function Navbar() {
         <div className="md:hidden bg-white shadow-md px-2 pt-2 pb-4 space-y-1">
           <Link href="/" className="block px-3 py-2 rounded hover:bg-gray-100">Home</Link>
 
-          {/* Mobile Products */}
-          <div>
-            <button
-              onClick={() => setProductsOpen(!productsOpen)}
-              className="w-full text-left px-3 py-2 rounded hover:bg-gray-100"
-            >
-              Products
-            </button>
-            {productsOpen && (
-              <div className="pl-4 grid grid-cols-2 gap-2">
-                {productCategories.map((cat) => (
-                  <Link
-                    key={cat.name}
-                    href={cat.href}
-                    className="flex flex-col items-center hover:bg-gray-50 p-2 rounded transition transform hover:scale-105"
-                  >
-                    <Image src={cat.image} alt={cat.name} width={48} height={48} className="object-cover rounded-full"/>
-                    <span className="text-sm">{cat.name}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* Mobile Products Dropdown */}
+          <button
+            onClick={() => setProductsOpen(!productsOpen)}
+            className="w-full text-left px-3 py-2 rounded hover:bg-gray-100"
+          >
+            Products
+          </button>
+
+          {productsOpen && (
+            <div className="pl-4 grid grid-cols-2 gap-2">
+              {productCategories.map((cat) => (
+                <Link
+                  key={cat.name}
+                  href={cat.href}
+                  className="flex flex-col items-center hover:bg-gray-50 p-2 rounded transition"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Image src={cat.image} width={48} height={48} className="rounded-full" />
+                  <span className="text-sm">{cat.name}</span>
+                </Link>
+              ))}
+            </div>
+          )}
 
           <Link href="/about" className="block px-3 py-2 rounded hover:bg-gray-100">About</Link>
           <Link href="/contact" className="block px-3 py-2 rounded hover:bg-gray-100">Contact</Link>

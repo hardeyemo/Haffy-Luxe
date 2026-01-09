@@ -15,10 +15,10 @@ export default function Footer() {
             <Image
               src="/images/Logo.png"
               alt="Haffy Luxe Logo"
-              width={80}
-              height={40}
+              width={60}
+              height={15}
               priority
-              className="object-contain"
+              className="object-contain md:w-16 md:h-16 w-12 h-12"
             />
           </Link>
           <p className="text-sm text-gray-400">
