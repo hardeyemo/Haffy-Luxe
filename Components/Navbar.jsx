@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
-import { useCart } from "../context/CartContext";
+import { useCart } from "@/context/CartContext";
 import { useState, useEffect, useRef } from "react";
 
 const productCategories = [

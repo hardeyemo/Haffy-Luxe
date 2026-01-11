@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useCart } from "../../../context/CartContext";
+import { useCart } from "@/context/CartContext";
 import Link from "next/link";
 
 // Updated products list

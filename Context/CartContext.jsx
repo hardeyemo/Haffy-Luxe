@@ -3,41 +3,32 @@ import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext();
 
-export const CartProvider = ({ children }) => {
+export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
 
-  // Add item to cart
-  const addToCart = (product) => {
+  const addToCart = (item) => {
     setCartItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+      const exists = prev.find((i) => i.id === item.id);
+      if (exists) {
+        return prev.map((i) =>
+          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
         );
       } else {
-        return [...prev, { ...product, quantity: 1 }];
+        return [...prev, { ...item, quantity: 1 }];
       }
     });
   };
 
-  // Update quantity
   const updateQuantity = (id, quantity) => {
-    if (quantity < 1) return; // avoid negative or zero
     setCartItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, quantity } : item
-      )
+      prev.map((i) => (i.id === id ? { ...i, quantity } : i))
     );
   };
 
-  // Remove item
   const removeFromCart = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
+    setCartItems((prev) => prev.filter((i) => i.id !== id));
   };
 
-  // Clear cart
   const clearCart = () => setCartItems([]);
 
   return (
@@ -47,6 +38,6 @@ export const CartProvider = ({ children }) => {
       {children}
     </CartContext.Provider>
   );
-};
+}
 
 export const useCart = () => useContext(CartContext);
